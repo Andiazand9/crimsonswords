@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crimson Swords | Northern Secondary School STEM Racing Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #c8102e;
+      --crimson-dark: #8b0a1e;
+      --crimson-glow: rgba(200, 16, 46, 0.4);
+      --gold: #e8b84b;
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #181818;
+      --text: #f0ece8;
+      --text-muted: #888;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { font-size: 1.4rem; line-height: 1; }
+    .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--text); line-height: 1; }
+    .nav-logo-text span { color: var(--crimson); }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--crimson) !important; color: white !important; padding: 0.45rem 1.1rem; border-radius: 4px; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--crimson-dark) !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem clamp(1.5rem, 5vw, 4rem) 4rem;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,16,46,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,16,46,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    .hero-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse, var(--crimson-glow) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
+    }
+    .hero-eyebrow { position: relative; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards; }
+    .hero-title { position: relative; font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem, 13vw, 10rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--text); opacity: 0; animation: fadeUp 0.8s 0.4s ease forwards; }
+    .hero-title .accent { color: var(--crimson); }
+    .hero-subtitle { position: relative; margin-top: 1.5rem; font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-muted); font-weight: 300; max-width: 480px; line-height: 1.7; opacity: 0; animation: fadeUp 0.8s 0.6s ease forwards; }
+    .hero-actions { position: relative; display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 0.8s 0.8s ease forwards; }
+    .btn { font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.85rem 2rem; border-radius: 4px; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--crimson); color: white; }
+    .btn-primary:hover { background: var(--crimson-dark); transform: translateY(-1px); box-shadow: 0 8px 30px var(--crimson-glow); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+    .hero-img-wrapper { position: relative; margin-top: 4rem; width: min(700px, 90vw); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 60px var(--crimson-glow); opacity: 0; animation: fadeUp 1s 1s ease forwards; }
+    .hero-img-wrapper img { width: 100%; display: block; object-fit: cover; aspect-ratio: 16/9; }
+    .hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.5) 0%, transparent 50%); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* STATS BAR */
+    .stats-bar { position: relative; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); text-align: center; }
+    .stat-item { padding: 2.5rem 1rem; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--crimson); line-height: 1; }
+    .stat-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-top: 0.4rem; }
+
+    /* SECTIONS */
+    section { position: relative; padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+    .section-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: 0.02em; line-height: 1; color: var(--text); margin-bottom: 1.5rem; }
+    .section-body { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; max-width: 600px; }
+
+    /* ABOUT SPLIT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; max-width: 1200px; margin: 0 auto; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-img-box { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .about-img-box img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: saturate(0.8); }
+    .about-img-box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--crimson-glow) 0%, transparent 60%); }
+    .accent-box { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--crimson); color: white; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; padding: 1.2rem 1.5rem; border-radius: 4px; line-height: 1.3; z-index: 2; }
+    .divider { width: 60px; height: 2px; background: var(--crimson); margin: 1.5rem 0; }
+
+    /* WHY SECTION */
+    .why-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .why-inner { max-width: 1200px; margin: 0 auto; }
+    .why-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; margin-top: 3rem; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .why-card { background: var(--bg2); padding: 2.5rem 2rem; transition: background 0.2s; }
+    .why-card:hover { background: var(--bg3); }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--text); margin-bottom: 0.6rem; }
+    .why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* CTA SECTION */
+    .cta-section { text-align: center; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    .cta-section .section-title { font-size: clamp(3rem, 8vw, 6rem); }
+
+    /* FOOTER */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem clamp(1.5rem, 5vw, 4rem); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+    @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-brand p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-top: 0.8rem; }
+    .footer-col h4 { font-family: 'Space Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--text); }
+    .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    /* SCROLL FADE IN */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-icon">⚔️</span>
+      <span class="nav-logo-text"><span>Crimson</span> Swords</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow">Northern Secondary School · STEM Racing</p>
+    <h1 class="hero-title">Crimson<br><span class="accent">Swords</span></h1>
+    <p class="hero-subtitle">Making STEM accessible for all — one race at a time. High-speed engineering meets real-world problem solving.</p>
+    <div class="hero-actions">
+      <a href="about.html" class="btn btn-primary">Our Story</a>
+      <a href="sponsors.html" class="btn btn-outline">Become a Sponsor</a>
+    </div>
+    <div class="hero-img-wrapper">
+      <img src="IMG_2635.jpg" alt="Crimson Swords team at STEM Racing Canadian National Championships" />
+      <div class="hero-img-overlay"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar reveal">
+    <div class="stat-item"><div class="stat-number">2024</div><div class="stat-label">Founded</div></div>
+    <div class="stat-item"><div class="stat-number">1</div><div class="stat-label">National Championship</div></div>
+    <div class="stat-item"><div class="stat-number">STEM</div><div class="stat-label">Racing Focus</div></div>
+    <div class="stat-item"><div class="stat-number">NSS</div><div class="stat-label">Northern Secondary</div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">Built By Students,<br>Driven By Passion</h2>
+        <div class="divider"></div>
+        <p class="section-body">Crimson Swords is Northern Secondary School's premier STEM racing team. We compete in high-speed engineering challenges that blend physics, design, programming, and teamwork — showing students that science and technology can be thrilling.</p>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="about.html" class="btn btn-primary">Meet the Team</a>
+          <a href="contact.html" class="btn btn-outline">Get Involved</a>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-img-box">
+          <img src="IMG_2635.jpg" alt="Team photo" />
+        </div>
+        <div class="accent-box">Canadian<br>Nationals<br>2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY JOIN -->
+  <section class="why-section">
+    <div class="why-inner">
+      <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+        <p class="section-label">Why Join Us</p>
+        <h2 class="section-title">More Than Just Racing</h2>
+      </div>
+      <div class="why-cards reveal">
+        <div class="why-card"><div class="why-icon">⚙️</div><h3>Real Engineering</h3><p>Design, build and test actual vehicles. Apply classroom physics and math to real high-speed problems.</p></div>
+        <div class="why-card"><div class="why-icon">🏆</div><h3>Compete Nationally</h3><p>Represent Northern Secondary at regional and national STEM Racing Championships across Canada.</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h3>Team & Community</h3><p>Build lifelong friendships and professional connections while working towards a common goal.</p></div>
+        <div class="why-card"><div class="why-icon">🚀</div><h3>Future Ready</h3><p>Gain hands-on experience that stands out on university and scholarship applications.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-section reveal">
+      <p class="section-label">Get Involved</p>
+      <h2 class="section-title">Join Our Journey Today</h2>
+      <p class="section-body" style="text-align:center; margin:0 auto;">Whether you're a student ready to race or a business wanting to support the next generation of engineers — we'd love to connect.</p>
+      <div style="display:flex; gap:1rem; margin-top:2.5rem; flex-wrap:wrap; justify-content:center;">
+        <a href="contact.html" class="btn btn-primary">Get In Touch</a>
+        <a href="sponsors.html" class="btn btn-outline">Sponsor the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;">
+          <span class="nav-logo-icon">⚔️</span>
+          <span class="nav-logo-text"><span>Crimson</span> Swords</span>
+        </a>
+        <p>Northern Secondary School's premier STEM racing team. Making engineering exciting for everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/crimson.swords/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://linktr.ee/nsscrimsonswords" target="_blank" rel="noopener">LinkTree</a></li>
+          <li><a href="https://www.youtube.com/watch?v=DF5JG-j0slk" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="/cdn-cgi/l/email-protection#315f42425243585c425e5f42465e43554271565c50585d1f525e5c"><span class="__cf_email__" data-cfemail="5c322f2f3f2e35312f33322f2b332e382f1c3b313d3530723f3331">[email&#160;protected]</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Crimson Swords Racing Team. All rights reserved.</p>
+      <p>Northern Secondary School · Toronto, ON</p>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => { 
+   
